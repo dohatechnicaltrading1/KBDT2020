@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kashinagar Blood Donation Team</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --maroon:#8f2438;
+    --maroon-dark:#6d1a2a;
+    --paper:#faf5ee;
+    --paper-2:#f2e9dc;
+    --ink:#2c231f;
+    --ink-soft:#6b5d54;
+    --gold:#c68a2e;
+    --green:#3f7d52;
+    --line:#e4d8c6;
+    --radius:14px;
+    --shadow:0 4px 18px rgba(90,40,30,0.08);
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:'Manrope',sans-serif;background:var(--paper);color:var(--ink);}
+  h1,h2,h3,.display{font-family:'Fraunces',serif;}
+  a{color:inherit;}
+  .hidden{display:none !important;}
+
+  /* ---- Header ---- */
+  header{background:var(--maroon);color:#fff;padding:18px 20px;position:sticky;top:0;z-index:50;box-shadow:0 2px 10px rgba(0,0,0,.15);}
+  .header-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+  .brand{display:flex;align-items:center;gap:10px;}
+  .brand-mark{width:34px;height:34px;flex-shrink:0;}
+  .brand-text{font-family:'Fraunces',serif;font-weight:700;font-size:1.15rem;line-height:1.1;}
+  .brand-text small{display:block;font-family:'Manrope',sans-serif;font-weight:500;font-size:.68rem;opacity:.8;letter-spacing:.05em;text-transform:uppercase;}
+  .social-links{display:flex;gap:8px;flex-wrap:wrap;}
+  .social-links a{font-size:.78rem;font-weight:600;background:rgba(255,255,255,.14);padding:7px 12px;border-radius:20px;text-decoration:none;display:flex;align-items:center;gap:5px;transition:background .15s;}
+  .social-links a:hover{background:rgba(255,255,255,.25);}
+
+  main{max-width:1100px;margin:0 auto;padding:28px 18px 60px;}
+
+  /* ---- Home ---- */
+  .hero{text-align:center;padding:28px 10px 8px;}
+  .hero h1{font-size:2.1rem;margin:0 0 8px;color:var(--maroon-dark);}
+  .hero p{color:var(--ink-soft);max-width:480px;margin:0 auto;font-size:.98rem;}
+  .role-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:30px;}
+  .role-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px 20px;text-align:center;cursor:pointer;box-shadow:var(--shadow);transition:transform .15s;}
+  .role-card:hover{transform:translateY(-3px);}
+  .role-card .emoji{font-size:2.1rem;display:block;margin-bottom:10px;}
+  .role-card h3{margin:0 0 6px;font-size:1.15rem;}
+  .role-card p{margin:0;color:var(--ink-soft);font-size:.85rem;}
+
+  /* ---- Cards / forms ---- */
+  .panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);margin-bottom:20px;}
+  .panel h2{margin-top:0;color:var(--maroon-dark);font-size:1.3rem;}
+  .back-link{display:inline-block;margin-bottom:16px;font-size:.85rem;color:var(--maroon);text-decoration:none;font-weight:600;}
+  label{display:block;font-size:.82rem;font-weight:600;margin:14px 0 5px;color:var(--ink-soft);}
+  input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-family:inherit;font-size:.92rem;background:var(--paper);}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--maroon);outline-offset:1px;}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;}
+  @media(max-width:560px){.grid-2{grid-template-columns:1fr;}}
+  .btn{display:inline-block;background:var(--maroon);color:#fff;border:none;padding:11px 22px;border-radius:24px;font-weight:700;font-size:.92rem;cursor:pointer;margin-top:18px;font-family:inherit;transition:background .15s;}
+  .btn:hover{background:var(--maroon-dark);}
+  .btn.secondary{background:transparent;color:var(--maroon);border:1.5px solid var(--maroon);}
+  .btn.gold{background:var(--gold);}
+  .btn.small{padding:6px 14px;font-size:.8rem;margin-top:0;}
+  .btn:disabled{opacity:.5;cursor:not-allowed;}
+  .msg{margin-top:12px;padding:10px 14px;border-radius:8px;font-size:.85rem;}
+  .msg.ok{background:#e7f3ea;color:var(--green);}
+  .msg.err{background:#fbe6e6;color:#a33;}
+
+  /* ---- Donor dashboard ---- */
+  .profile-head{display:flex;gap:16px;align-items:center;flex-wrap:wrap;}
+  .avatar{width:74px;height:74px;border-radius:50%;object-fit:cover;background:var(--paper-2);border:2px solid var(--line);}
+  .eligible-badge{display:inline-block;padding:5px 12px;border-radius:20px;font-size:.78rem;font-weight:700;}
+  .eligible-badge.now{background:#e7f3ea;color:var(--green);}
+  .eligible-badge.wait{background:#fdf2df;color:var(--gold);}
+  .toggle-row{display:flex;align-items:center;gap:10px;margin-top:14px;}
+  .switch{position:relative;width:44px;height:24px;}
+  .switch input{opacity:0;width:0;height:0;}
+  .slider{position:absolute;inset:0;background:#ccc;border-radius:24px;cursor:pointer;transition:.2s;}
+  .slider:before{content:"";position:absolute;height:18px;width:18px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s;}
+  input:checked + .slider{background:var(--green);}
+  input:checked + .slider:before{transform:translateX(20px);}
+  table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.87rem;}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);}
+  th{color:var(--ink-soft);font-size:.75rem;text-transform:uppercase;letter-spacing:.04em;}
+
+  /* ---- Admin: blood group tabs ---- */
+  .stats-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px;}
+  .stat{background:var(--paper-2);border-radius:10px;padding:10px 16px;font-size:.82rem;}
+  .stat b{display:block;font-size:1.3rem;color:var(--maroon-dark);font-family:'Fraunces',serif;}
+  .group-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;}
+  .group-tab{padding:8px 16px;border-radius:20px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-weight:700;font-size:.85rem;}
+  .group-tab.active{background:var(--maroon);color:#fff;border-color:var(--maroon);}
+  .group-tab .count{opacity:.7;font-weight:500;}
+  .low-warning{background:#fdf2df;border:1px solid var(--gold);color:#8a6417;padding:10px 14px;border-radius:8px;font-size:.85rem;margin-bottom:16px;}
+  .donor-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap;}
+  .donor-row img{width:44px;height:44px;border-radius:50%;object-fit:cover;background:var(--paper-2);}
+  .donor-row .info{flex:1;min-width:150px;}
+  .donor-row .info b{font-size:.92rem;}
+  .donor-row .info span{display:block;font-size:.78rem;color:var(--ink-soft);}
+
+  /* ---- Certificate ---- */
+  #certCanvas{max-width:100%;border-radius:10px;border:1px solid var(--line);margin-top:14px;}
+
+  footer{text-align:center;padding:26px;color:var(--ink-soft);font-size:.8rem;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand" onclick="showView('home')" style="cursor:pointer;">
+      <svg class="brand-mark" viewBox="0 0 24 24" fill="none"><path d="M12 2C12 2 5 11 5 15.5C5 19.09 8.13 22 12 22C15.87 22 19 19.09 19 15.5C19 11 12 2 12 2Z" fill="#ffffff"/></svg>
+      <div class="brand-text">Kashinagar Blood Donation Team<small>Community · Since day one</small></div>
+    </div>
+    <div class="social-links">
+      <a href="https://www.facebook.com/share/g/1Bk7Ny8xwD/" target="_blank">👥 FB Group</a>
+      <a href="https://www.facebook.com/share/g/1Bk7Ny8xwD/" target="_blank">📘 FB Page</a>
+      <a href="https://wa.me/97466026632" target="_blank">💬 WhatsApp</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ HOME ============ -->
+  <section id="view-home">
+    <div class="hero">
+      <h1>One drop can carry a whole family through.</h1>
+      <p>A shared, always-up-to-date register for Kashinagar's donors — built so help is a tap away, day or night.</p>
+    </div>
+    <div class="role-grid">
+      <div class="role-card" onclick="showView('donor-entry')">
+        <span class="emoji">🩸</span>
+        <h3>I want to donate</h3>
+        <p>Register or log in to your donor profile</p>
+      </div>
+      <div class="role-card" onclick="showView('requester-form')">
+        <span class="emoji">🆘</span>
+        <h3>I need blood</h3>
+        <p>Post an urgent request to nearby donors</p>
+      </div>
+      <div class="role-card" onclick="showView('admin-login')">
+        <span class="emoji">🔑</span>
+        <h3>Team admin</h3>
+        <p>Manage donors, requests &amp; verifications</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DONOR: choose register/login ============ -->
+  <section id="view-donor-entry" class="hidden">
+    <a class="back-link" onclick="showView('home')">← Back</a>
+    <div class="role-grid" style="grid-template-columns:1fr 1fr;">
+      <div class="role-card" onclick="showView('donor-register')"><span class="emoji">📝</span><h3>New donor</h3><p>Create your profile</p></div>
+      <div class="role-card" onclick="showView('donor-login')"><span class="emoji">🔓</span><h3>Existing donor</h3><p>Log in with mobile &amp; PIN</p></div>
+    </div>
+  </section>
+
+  <!-- ============ DONOR REGISTER ============ -->
+  <section id="view-donor-register" class="hidden">
+    <a class="back-link" onclick="showView('donor-entry')">← Back</a>
+    <div class="panel">
+      <h2>Donor registration</h2>
+      <label>Full name</label><input id="r-name" type="text">
+      <div class="grid-2">
+        <div><label>Blood group</label>
+          <select id="r-bg"><option>O+</option><option>O-</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option></select>
+        </div>
+        <div><label>Age</label><input id="r-age" type="number"></div>
+      </div>
+      <label>Mobile number</label><input id="r-mobile" type="tel" placeholder="+91...">
+      <label>Set a login PIN (4–6 digits)</label><input id="r-pin" type="password" maxlength="6">
+      <label>Current address</label><textarea id="r-cur-addr" rows="2"></textarea>
+      <label>Permanent address</label><textarea id="r-perm-addr" rows="2"></textarea>
+      <label>Last donation date (leave blank if never donated)</label><input id="r-last-date" type="date">
+      <label>Your photo</label><input id="r-photo" type="file" accept="image/*">
+      <div>
+        <button class="btn" onclick="registerDonor()">Create profile</button>
+      </div>
+      <div id="r-msg"></div>
+    </div>
+  </section>
+
+  <!-- ============ DONOR LOGIN ============ -->
+  <section id="view-donor-login" class="hidden">
+    <a class="back-link" onclick="showView('donor-entry')">← Back</a>
+    <div class="panel" style="max-width:420px;">
+      <h2>Donor login</h2>
+      <label>Mobile number</label><input id="l-mobile" type="tel">
+      <label>PIN</label><input id="l-pin" type="password" maxlength="6">
+      <button class="btn" onclick="loginDonor()">Log in</button>
+      <div id="l-msg"></div>
+    </div>
+  </section>
+
+  <!-- ============ DONOR DASHBOARD ============ -->
+  <section id="view-donor-dash" class="hidden">
+    <a class="back-link" onclick="showView('home')">← Back to home</a>
+    <div class="panel">
+      <div class="profile-head">
+        <img class="avatar" id="d-avatar" src="">
+        <div>
+          <h2 style="margin:0;" id="d-name"></h2>
+          <span id="d-bg" style="font-weight:700;color:var(--maroon);"></span>
+          <div id="d-elig" style="margin-top:6px;"></div>
+        </div>
+      </div>
+      <div class="toggle-row">
+        <label class="switch"><input type="checkbox" id="d-avail-toggle" onchange="toggleAvail()"><span class="slider"></span></label>
+        <span>Available to donate right now</span>
+      </div>
+      <div id="d-role-badge" style="margin-top:10px;"></div>
+      <div id="d-admin-shortcut" class="hidden" style="margin-top:10px;">
+        <button class="btn small gold" onclick="showView('admin-dash'); loadAdminDashboard();">Go to team dashboard →</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Donation history</h2>
+      <table id="d-history-table"><thead><tr><th>Date</th><th>Location</th><th>Verified by</th></tr></thead><tbody></tbody></table>
+      <p id="d-no-history" class="hidden" style="color:var(--ink-soft);font-size:.88rem;">No donations recorded yet.</p>
+    </div>
+
+    <div class="panel">
+      <h2>🎖 Auto appreciation certificate</h2>
+      <p style="color:var(--ink-soft);font-size:.88rem;">Upload a photo from your latest donation and we'll generate a shareable thank-you certificate instantly.</p>
+      <input id="d-cert-photo" type="file" accept="image/*">
+      <button class="btn gold" onclick="generateCertificate()">Generate certificate</button>
+      <br>
+      <canvas id="certCanvas" width="800" height="500" class="hidden"></canvas>
+      <div id="cert-actions" class="hidden" style="margin-top:10px;">
+        <button class="btn small" onclick="downloadCertificate()">Download</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ REQUESTER FORM ============ -->
+  <section id="view-requester-form" class="hidden">
+    <a class="back-link" onclick="showView('home')">← Back</a>
+    <div class="panel">
+      <h2>Request blood</h2>
+      <label>Your name</label><input id="q-name" type="text">
+      <div class="grid-2">
+        <div><label>Blood group needed</label>
+          <select id="q-bg"><option>O+</option><option>O-</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option></select>
+        </div>
+        <div><label>Urgency</label><select id="q-urgency"><option>Critical</option><option>Normal</option></select></div>
+      </div>
+      <label>Hospital name</label><input id="q-hospital" type="text">
+      <label>City / area</label><input id="q-city" type="text">
+      <label>Your contact number</label><input id="q-contact" type="tel">
+      <button class="btn" onclick="submitRequest()">Submit request</button>
+      <div id="q-msg"></div>
+    </div>
+  </section>
+
+  <!-- ============ ADMIN LOGIN ============ -->
+  <section id="view-admin-login" class="hidden">
+    <a class="back-link" onclick="showView('home')">← Back</a>
+    <div class="panel" style="max-width:380px;">
+      <h2>Admin login</h2>
+      <label>Admin PIN</label><input id="a-pin" type="password">
+      <button class="btn" onclick="adminLogin()">Log in</button>
+      <div id="a-msg"></div>
+    </div>
+  </section>
+
+  <!-- ============ ADMIN DASHBOARD ============ -->
+  <section id="view-admin-dash" class="hidden">
+    <a class="back-link" onclick="showView('home')">← Back to home</a>
+    <div class="panel">
+      <h2>Overview</h2>
+      <div class="stats-row" id="admin-stats"></div>
+      <div id="admin-low-warning"></div>
+      <div class="group-tabs" id="admin-group-tabs"></div>
+      <div id="admin-donor-list"></div>
+    </div>
+    <div class="panel">
+      <h2>Pending access requests</h2>
+      <div id="admin-access-list" style="font-size:.88rem;color:var(--ink-soft);">Loading…</div>
+    </div>
+    <div class="panel">
+      <h2>Incoming requests</h2>
+      <div id="admin-requests-list" style="font-size:.88rem;"></div>
+    </div>
+    <div class="panel">
+      <h2>Assign user roles</h2>
+      <p style="color:var(--ink-soft);font-size:.85rem;">Give a trusted donor Coordinator or Admin access so they can also manage the team dashboard (they'll see a "Go to team dashboard" button after their normal login — no separate PIN needed for them).</p>
+      <div id="admin-roles-list"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>Built for the Kashinagar Blood Donation Team · Data is community-managed, please treat every contact with respect.</footer>
+
+<script>
+/* ============================================================
+   CONFIG — paste your Apps Script Web App URL here after deploy
+   ============================================================ */
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx1UCGVRMmZu0vA1tbvBPKgNhkchujFaDeaGuepayAger1CxpqE4CKb1y3UsNxSBBeRUg/exec";
+
+let currentDonor = null; // holds logged-in donor object
+let bloodGroups = ["O+","O-","A+","A-","B+","B-","AB+","AB-"];
+let groupedDonorsCache = {};
+let activeGroup = null;
+
+function showView(name){
+  document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
+  document.getElementById('view-'+name).classList.remove('hidden');
+  window.scrollTo(0,0);
+}
+
+async function api(action, params, isPost){
+  if (SCRIPT_URL.indexOf("PASTE_YOUR") === 0){
+    alert("Setup needed: paste your Apps Script Web App URL into SCRIPT_URL in index.html");
+    return {};
+  }
+  if (isPost){
+    const res = await fetch(SCRIPT_URL, {
+      method: "POST",
+      body: JSON.stringify(Object.assign({action}, params))
+    });
+    return res.json();
+  } else {
+    const qs = new URLSearchParams(Object.assign({action}, params||{})).toString();
+    const res = await fetch(SCRIPT_URL + "?" + qs);
+    return res.json();
+  }
+}
+
+function fileToBase64(file){
+  return new Promise((resolve,reject)=>{
+    const r = new FileReader();
+    r.onload = () => resolve(r.result);
+    r.onerror = reject;
+    r.readAsDataURL(file);
+  });
+}
+
+/* ---------------- DONOR: register ---------------- */
+async function registerDonor(){
+  const msg = document.getElementById('r-msg');
+  msg.innerHTML = "";
+  const name = document.getElementById('r-name').value.trim();
+  const mobile = document.getElementById('r-mobile').value.trim();
+  const pin = document.getElementById('r-pin').value.trim();
+  if (!name || !mobile || !pin){
+    msg.innerHTML = '<div class="msg err">Please fill name, mobile and PIN.</div>'; return;
+  }
+  const photoFile = document.getElementById('r-photo').files[0];
+  let photoBase64 = "";
+  if (photoFile) photoBase64 = await fileToBase64(photoFile);
+
+  const payload = {
+    name, mobile, pin,
+    bloodGroup: document.getElementById('r-bg').value,
+    age: document.getElementById('r-age').value,
+    currentAddress: document.getElementById('r-cur-addr').value,
+    permanentAddress: document.getElementById('r-perm-addr').value,
+    lastDonationDate: document.getElementById('r-last-date').value,
+    photoBase64
+  };
+  const result = await api("registerDonor", payload, true);
+  if (result.ok){
+    msg.innerHTML = '<div class="msg ok">Profile created! You can now log in.</div>';
+    setTimeout(()=>showView('donor-login'), 1200);
+  } else {
+    msg.innerHTML = '<div class="msg err">'+(result.error||"Something went wrong.")+'</div>';
+  }
+}
+
+/* ---------------- DONOR: login / dashboard ---------------- */
+async function loginDonor(){
+  const msg = document.getElementById('l-msg');
+  const mobile = document.getElementById('l-mobile').value.trim();
+  const pin = document.getElementById('l-pin').value.trim();
+  const result = await api("loginDonor", {mobile, pin}, true);
+  if (result.ok){
+    currentDonor = result.donor;
+    renderDonorDashboard();
+    showView('donor-dash');
+  } else {
+    msg.innerHTML = '<div class="msg err">'+(result.error||"Login failed")+'</div>';
+  }
+}
+
+function renderDonorDashboard(){
+  document.getElementById('d-name').textContent = currentDonor.Name;
+  document.getElementById('d-bg').textContent = currentDonor.BloodGroup;
+  document.getElementById('d-avatar').src = currentDonor.PhotoURL || "https://placehold.co/100x100?text=%F0%9F%A9%B8";
+  const elig = document.getElementById('d-elig');
+  if (currentDonor.DaysUntilEligible <= 0){
+    elig.innerHTML = '<span class="eligible-badge now">🟢 Available now</span>';
+  } else {
+    elig.innerHTML = '<span class="eligible-badge wait">🟡 Eligible in '+currentDonor.DaysUntilEligible+' days</span>';
+  }
+  document.getElementById('d-avail-toggle').checked = !!currentDonor.Available;
+  const role = currentDonor.Role || "Donor";
+  const roleBadge = document.getElementById('d-role-badge');
+  const shortcut = document.getElementById('d-admin-shortcut');
+  if (role === "Admin" || role === "Coordinator"){
+    roleBadge.innerHTML = '<span class="eligible-badge now">Role: '+role+'</span>';
+    shortcut.classList.remove('hidden');
+  } else {
+    roleBadge.innerHTML = "";
+    shortcut.classList.add('hidden');
+  }
+  loadDonorHistory();
+}
+
+async function toggleAvail(){
+  const checked = document.getElementById('d-avail-toggle').checked;
+  await api("toggleAvailability", {donorId: currentDonor.ID, available: checked}, true);
+}
+
+async function loadDonorHistory(){
+  const rows = await api("getDonorHistory", {donorId: currentDonor.ID});
+  const tbody = document.querySelector('#d-history-table tbody');
+  tbody.innerHTML = "";
+  if (!rows || !rows.length){
+    document.getElementById('d-no-history').classList.remove('hidden');
+    return;
+  }
+  document.getElementById('d-no-history').classList.add('hidden');
+  rows.forEach(r=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td>'+new Date(r.Date).toLocaleDateString()+'</td><td>'+(r.Location||'—')+'</td><td>'+(r.VerifiedBy||'—')+'</td>';
+    tbody.appendChild(tr);
+  });
+}
+
+/* ---------------- Auto photo appreciation certificate ---------------- */
+async function generateCertificate(){
+  const file = document.getElementById('d-cert-photo').files[0];
+  if (!file){ alert("Please choose a photo first."); return; }
+  const imgData = await fileToBase64(file);
+  const img = new Image();
+  img.onload = () => {
+    const canvas = document.getElementById('certCanvas');
+    canvas.classList.remove('hidden');
+    const ctx = canvas.getContext('2d');
+    // background
+    ctx.fillStyle = "#faf5ee";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.strokeStyle = "#8f2438";
+    ctx.lineWidth = 8;
+    ctx.strokeRect(14,14,canvas.width-28,canvas.height-28);
+    ctx.strokeStyle = "#c68a2e";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(26,26,canvas.width-52,canvas.height-52);
+    // photo (circular)
+    const size = 150, cx = canvas.width/2, cy = 175;
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, cy, size/2, 0, Math.PI*2);
+    ctx.closePath();
+    ctx.clip();
+    ctx.drawImage(img, cx-size/2, cy-size/2, size, size);
+    ctx.restore();
+    ctx.strokeStyle = "#8f2438"; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.arc(cx, cy, size/2, 0, Math.PI*2); ctx.stroke();
+    // text
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#8f2438";
+    ctx.font = "bold 30px Georgia, serif";
+    ctx.fillText("CERTIFICATE OF APPRECIATION", cx, 290);
+    ctx.fillStyle = "#2c231f";
+    ctx.font = "bold 26px Georgia, serif";
+    ctx.fillText(currentDonor.Name, cx, 335);
+    ctx.font = "16px Arial";
+    ctx.fillStyle = "#6b5d54";
+    ctx.fillText("has generously donated blood (" + currentDonor.BloodGroup + ") to save a life.", cx, 365);
+    ctx.fillText("Kashinagar Blood Donation Team · " + new Date().toLocaleDateString(), cx, 390);
+    ctx.font = "italic 15px Georgia, serif";
+    ctx.fillStyle = "#c68a2e";
+    ctx.fillText("Thank you for being a lifesaver ❤", cx, 430);
+    document.getElementById('cert-actions').classList.remove('hidden');
+  };
+  img.src = imgData;
+}
+
+function downloadCertificate(){
+  const canvas = document.getElementById('certCanvas');
+  const link = document.createElement('a');
+  link.download = "appreciation-certificate.png";
+  link.href = canvas.toDataURL("image/png");
+  link.click();
+}
+
+/* ---------------- REQUESTER ---------------- */
+async function submitRequest(){
+  const msg = document.getElementById('q-msg');
+  const payload = {
+    requesterName: document.getElementById('q-name').value,
+    bloodGroup: document.getElementById('q-bg').value,
+    urgency: document.getElementById('q-urgency').value,
+    hospital: document.getElementById('q-hospital').value,
+    city: document.getElementById('q-city').value,
+    contact: document.getElementById('q-contact').value
+  };
+  const result = await api("submitRequest", payload, true);
+  if (result.ok){
+    msg.innerHTML = '<div class="msg ok">Request submitted! '+result.matchCount+' matching donor(s) found. Our admin will help connect you.</div>';
+  } else {
+    msg.innerHTML = '<div class="msg err">'+(result.error||"Something went wrong.")+'</div>';
+  }
+}
+
+/* ---------------- ADMIN ---------------- */
+async function adminLogin(){
+  const pin = document.getElementById('a-pin').value;
+  const result = await api("adminLogin", {pin}, true);
+  if (result.ok){
+    showView('admin-dash');
+    loadAdminDashboard();
+  } else {
+    document.getElementById('a-msg').innerHTML = '<div class="msg err">Wrong PIN.</div>';
+  }
+}
+
+async function loadAdminDashboard(){
+  const stats = await api("getStats", {});
+  const statsEl = document.getElementById('admin-stats');
+  statsEl.innerHTML = '<div class="stat"><b>'+stats.totalDonors+'</b>Total donors</div>' +
+    '<div class="stat"><b>'+stats.totalRequests+'</b>Total requests</div>' +
+    '<div class="stat"><b>'+stats.pendingRequests+'</b>Pending requests</div>';
+
+  const low = Object.entries(stats.byGroup||{}).filter(([g,c])=>c < 5);
+  const warnEl = document.getElementById('admin-low-warning');
+  if (low.length){
+    warnEl.innerHTML = '<div class="low-warning">⚠️ Low supply: ' + low.map(([g,c])=>g+' ('+c+')').join(', ') + ' — consider a donation drive.</div>';
+  } else warnEl.innerHTML = "";
+
+  groupedDonorsCache = await api("getDonorsByGroup", {});
+  const tabsEl = document.getElementById('admin-group-tabs');
+  tabsEl.innerHTML = "";
+  bloodGroups.forEach(g=>{
+    const count = (groupedDonorsCache[g]||[]).length;
+    const tab = document.createElement('div');
+    tab.className = 'group-tab' + (g===activeGroup ? ' active' : '');
+    tab.innerHTML = g + ' <span class="count">('+count+')</span>';
+    tab.onclick = () => { activeGroup = g; renderAdminGroupTabs(); renderAdminDonorList(); };
+    tabsEl.appendChild(tab);
+  });
+  if (!activeGroup) activeGroup = bloodGroups[0];
+  renderAdminGroupTabs();
+  renderAdminDonorList();
+  loadAdminAccessRequests();
+  loadAdminRequests();
+  loadAdminRoles();
+}
+
+async function loadAdminRoles(){
+  const users = await api("getAllUsers", {});
+  const el = document.getElementById('admin-roles-list');
+  if (!users.length){ el.innerHTML = '<p style="color:var(--ink-soft);font-size:.85rem;">No users yet.</p>'; return; }
+  el.innerHTML = "";
+  users.forEach(u=>{
+    const role = u.Role || "Donor";
+    const row = document.createElement('div');
+    row.className = 'donor-row';
+    row.innerHTML =
+      '<img src="'+(u.PhotoURL||'https://placehold.co/44')+'">' +
+      '<div class="info"><b>'+u.Name+'</b><span>'+u.BloodGroup+' · '+u.Mobile+'</span></div>' +
+      '<select id="role-sel-'+u.ID+'" style="width:auto;">' +
+        ['Donor','Coordinator','Admin'].map(r => '<option value="'+r+'"'+(r===role?' selected':'')+'>'+r+'</option>').join('') +
+      '</select>' +
+      '<button class="btn small" onclick="saveRole(\''+u.ID+'\')">Save</button>';
+    el.appendChild(row);
+  });
+}
+
+async function saveRole(donorId){
+  const role = document.getElementById('role-sel-'+donorId).value;
+  const result = await api("assignRole", {donorId, role}, true);
+  if (result.ok){ alert("Role updated to "+role+"."); }
+  else { alert(result.error || "Could not update role."); }
+}
+
+function renderAdminGroupTabs(){
+  document.querySelectorAll('.group-tab').forEach(t=>t.classList.remove('active'));
+  const tabsEl = document.getElementById('admin-group-tabs');
+  [...tabsEl.children].forEach((t,i)=>{ if (bloodGroups[i]===activeGroup) t.classList.add('active'); });
+}
+
+function renderAdminDonorList(){
+  const listEl = document.getElementById('admin-donor-list');
+  const donors = (groupedDonorsCache[activeGroup]||[]);
+  if (!donors.length){ listEl.innerHTML = '<p style="color:var(--ink-soft);font-size:.88rem;">No donors in this group yet.</p>'; return; }
+  listEl.innerHTML = "";
+  donors.forEach(d=>{
+    const row = document.createElement('div');
+    row.className = 'donor-row';
+    const eligText = d.DaysUntilEligible<=0 ? '🟢 Available now' : '🟡 Eligible in '+d.DaysUntilEligible+' days';
+    row.innerHTML = '<img src="'+(d.PhotoURL||'https://placehold.co/44')+'">' +
+      '<div class="info"><b>'+d.Name+'</b><span>'+d.CurrentAddress+' · '+d.Mobile+'</span><span>'+eligText+'</span></div>' +
+      '<button class="btn small secondary" onclick="viewHistoryPrompt(\''+d.ID+'\')">History</button>' +
+      '<button class="btn small" onclick="confirmDonationPrompt(\''+d.ID+'\')">Confirm donation</button>';
+    listEl.appendChild(row);
+  });
+}
+
+async function viewHistoryPrompt(donorId){
+  const rows = await api("getDonorHistory", {donorId});
+  if (!rows.length){ alert("No donation history yet."); return; }
+  alert(rows.map(r => new Date(r.Date).toLocaleDateString() + " — " + (r.Location||"—")).join("\n"));
+}
+
+async function confirmDonationPrompt(donorId){
+  const location = prompt("Camp / location for this donation?", "");
+  if (location === null) return;
+  await api("confirmDonation", {donorId, location, verifiedBy:"Admin"}, true);
+  alert("Donation confirmed.");
+  loadAdminDashboard();
+}
+
+async function loadAdminAccessRequests(){
+  const rows = await api("getAccessRequests", {});
+  const el = document.getElementById('admin-access-list');
+  const pending = rows.filter(r=>r.Status==="Pending");
+  if (!pending.length){ el.textContent = "No pending access requests."; return; }
+  el.innerHTML = "";
+  pending.forEach(r=>{
+    const div = document.createElement('div');
+    div.style = "display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);";
+    div.innerHTML = '<span>Donor '+r.DonorID+' ↔ Request '+r.RequestID+'</span>' +
+      '<button class="btn small" onclick="approveAccess(\''+r.ID+'\')">Approve &amp; reveal</button>';
+    el.appendChild(div);
+  });
+}
+
+async function approveAccess(accessId){
+  const result = await api("approveAccess", {accessId}, true);
+  if (result.ok){
+    alert("Approved. Donor: "+result.donorMobile+" | Requester: "+result.requesterContact);
+    loadAdminAccessRequests();
+  }
+}
+
+async function loadAdminRequests(){
+  const rows = await api("getRequests", {});
+  const el = document.getElementById('admin-requests-list');
+  if (!rows.length){ el.textContent = "No requests yet."; return; }
+  el.innerHTML = rows.slice(0,15).map(r =>
+    '<div style="padding:8px 0;border-bottom:1px solid var(--line);">' +
+    '<b>'+r.BloodGroup+'</b> · '+r.Hospital+', '+r.City+' — '+r.Urgency+' · '+r.RequesterName+' ('+r.Contact+')' +
+    '</div>'
+  ).join("");
+}
+</script>
+</body>
+</html>
